@@ -105,6 +105,8 @@ PAGES = [
     ("articles/working-papers/sdi-synthetic-control-2026.md", "working-papers/sdi-synthetic-control-2026.html"),
     ("articles/working-papers/mlrp-methodology-memo-2026.md", "working-papers/mlrp-methodology-memo-2026.html"),
     ("articles/working-papers/price-capture-aina-to-table-2026.md", "working-papers/price-capture-aina-to-table-2026.html"),
+    ("articles/working-papers/legitimacy-gate-sgma-probation-2026.md", "working-papers/legitimacy-gate-sgma-probation-2026.html"),
+    ("articles/working-papers/copacker-licensing-friction-2026.md", "working-papers/copacker-licensing-friction-2026.html"),
     ("articles/about.md", "about.html"),
 ]
 
