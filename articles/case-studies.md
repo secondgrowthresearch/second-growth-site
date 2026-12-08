@@ -1720,7 +1720,7 @@ The closures above are one half of this project's record. The other half documen
 
 ### Tulare County
 
-- [Founded by Black settlers in 1908, still fighting arsenic in 2025 — Allensworth](case-studies/tulare-allensworth.md) — California's first town built, financed, and governed entirely by Black settlers; the water fight still isn't finished
+- [Founded by Black settlers in 1908, still fighting arsenic in 2025 — Allensworth](case-studies/tulare-allensworth.md) — California's first town built, financed, and governed entirely by Black settlers; the water fight still isn't finished. Full timeline and town comparison: [the Allensworth per-town page](allensworth.md)
 - [A $5.7 million settlement, and the money still unspent — Earlimart](case-studies/tulare-earlimart.md) — 8,000+ residents, roughly 40% below the poverty line, settlement collected three years ago and still unspent on a new well
 - [A thousand dry wells in four years — East Porterville](case-studies/tulare-east-porterville.md) — the public face of California's drought-era water crisis, a community roughly three-quarters Latino
 - [A state-named "Nitrate Relief Project" — Plainview](case-studies/tulare-plainview.md) — documented almost entirely through the state's own environmental-review paperwork

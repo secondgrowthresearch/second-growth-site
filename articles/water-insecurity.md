@@ -49,7 +49,7 @@ This isn't a coincidence we're asserting — it's a pattern we went and checked,
     {name: "Cantua Creek", county: "Fresno", lon: -120.316113, lat: 36.5011795, desc: "A majority farm-worker town of fewer than 500 people, paying for water they won't drink.", page: "case-studies/fresno-cantua-creek.html"},
     {name: "Shady Lakes MHP", county: "Fresno", lon: -119.7368542, lat: 36.6537561, desc: "A lawsuit against the park's owner, settled for $200,000.", page: "case-studies/fresno-shady-lakes-mhp.html"},
     {name: "Caruthers", county: "Fresno", lon: -119.8450189, lat: 36.539914, desc: "A quieter, ongoing, state-funded arsenic-treatment project.", page: "case-studies/fresno-caruthers.html"},
-    {name: "Allensworth", county: "Tulare", lon: -119.3905252, lat: 35.8635518, desc: "California's first Black-founded town, still working through an arsenic fix twelve years after the problem was identified.", page: "case-studies/tulare-allensworth.html"},
+    {name: "Allensworth", county: "Tulare", lon: -119.3905252, lat: 35.8635518, desc: "California's first Black-founded town, finally breaking ground in 2026 on its first sustainable water supply in 118 years.", page: "allensworth.html"},
     {name: "East Porterville", county: "Tulare", lon: -118.9792538, lat: 36.0577505, desc: "Roughly 1,000 household wells ran dry in the 2012–2016 drought, in a community about 75% Latino.", page: "case-studies/tulare-east-porterville.html"},
     {name: "Tooleville", county: "Tulare", lon: -119.1154395, lat: 36.2878269, desc: "Bottled water since 2014 for hexavalent chromium; now the wells are failing outright too.", page: "case-studies/tulare-tooleville.html"},
     {name: "Earlimart", county: "Tulare", lon: -119.2725961, lat: 35.8799715, desc: "A $5.7 million settlement against Dow, Shell, and Wilbur-Ellis over TCP contamination — money that sat unspent for years.", page: "case-studies/tulare-earlimart.html"},
@@ -223,7 +223,7 @@ This isn't a coincidence we're asserting — it's a pattern we went and checked,
 
 ### Tulare County
 
-- [Allensworth](case-studies/tulare-allensworth.md) — California's first Black-founded town, still working through an arsenic fix twelve years after the problem was identified.
+- [Allensworth](allensworth.md) — California's first Black-founded town, finally breaking ground in 2026 on its first sustainable water supply in 118 years. Full environmental and labor/economic timeline, plus a town-by-town population comparison, on [its own page](allensworth.md); shorter version at [the case study](case-studies/tulare-allensworth.md).
 - [East Porterville](case-studies/tulare-east-porterville.md) — roughly 1,000 household wells ran dry in the 2012–2016 drought, in a community about 75% Latino.
 - [Tooleville](case-studies/tulare-tooleville.md) — bottled water since 2014 for hexavalent chromium; now the wells are failing outright too.
 - [Earlimart](case-studies/tulare-earlimart.md) — a $5.7 million settlement against Dow, Shell, and Wilbur-Ellis over TCP contamination — money that sat unspent for years.
