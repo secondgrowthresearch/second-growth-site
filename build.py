@@ -37,10 +37,14 @@ SHOW_DATES = False
 # source markdown path (relative to ROOT) -> output path (relative to SITE, root-relative URL)
 PAGES = [
     ("articles/home.md", "index.html"),
+    ("articles/home-plain.md", "home-plain.html"),
+    ("articles/home-es.md", "home-es.html"),
     ("articles/the-index.md", "the-index.html"),
     ("articles/case-studies.md", "case-studies.html"),
     ("articles/water-insecurity.md", "water-insecurity.html"),
     ("articles/allensworth.md", "allensworth.html"),
+    ("articles/allensworth-plain.md", "allensworth-plain.html"),
+    ("articles/allensworth-es.md", "allensworth-es.html"),
     ("articles/sgma-probation-tule.md", "sgma-probation-tule.html"),
     ("articles/environmental-impact.md", "environmental-impact.html"),
     ("articles/consolidation.md", "consolidation.html"),
@@ -113,6 +117,26 @@ PAGES = [
 
 # basename of source .md file -> root-relative output URL, for link rewriting
 LINK_MAP = {Path(src).name: "/" + out for src, out in PAGES}
+
+# Plain-language and Spanish variants of two pages (handoff site-queue item
+# 7) -- not sitewide i18n, just these two canonical pages. Keyed by the
+# canonical page's out_rel; render_page() uses this to print a small
+# cross-link line and (for "es") hreflang tags. VARIANT_OF is the reverse
+# lookup a variant page itself uses to link back to its canonical version
+# and its sibling variant. PAGE_LANG drives <html lang="..."> for the
+# Spanish pages; everything else defaults to "en".
+PAGE_VARIANTS = {
+    "index.html": {"plain": "home-plain.html", "es": "home-es.html"},
+    "allensworth.html": {"plain": "allensworth-plain.html", "es": "allensworth-es.html"},
+}
+VARIANT_OF = {
+    variant_rel: (canonical_rel, kind)
+    for canonical_rel, variants in PAGE_VARIANTS.items()
+    for kind, variant_rel in variants.items()
+}
+PAGE_LANG = {
+    variants["es"]: "es" for variants in PAGE_VARIANTS.values() if "es" in variants
+}
 
 # The site states its own counts in prose -- "twenty-five documented plant
 # closures", "Five closures across thirty-three years", "these 20
@@ -522,6 +546,61 @@ def git_dates(src_rel: str) -> tuple:
     return pair
 
 
+def out_url(out_rel: str) -> str:
+    return "/" if out_rel == "index.html" else "/" + out_rel
+
+
+def variant_hreflang_tags(out_rel: str, canonical_url: str) -> str:
+    """<link rel="alternate" hreflang=...> pair for a canonical page that
+    has a Spanish variant, or for that variant pointing back -- see
+    PAGE_VARIANTS. Silent no-op for every other page."""
+    if out_rel in PAGE_VARIANTS and "es" in PAGE_VARIANTS[out_rel]:
+        es_url = DOMAIN + out_url(PAGE_VARIANTS[out_rel]["es"])
+        return (
+            f'<link rel="alternate" hreflang="es" href="{es_url}">\n'
+            f'<link rel="alternate" hreflang="en" href="{canonical_url}">\n'
+        )
+    if out_rel in VARIANT_OF:
+        canonical_rel, kind = VARIANT_OF[out_rel]
+        if kind == "es":
+            canonical_full_url = DOMAIN + out_url(canonical_rel)
+            return (
+                f'<link rel="alternate" hreflang="en" href="{canonical_full_url}">\n'
+                f'<link rel="alternate" hreflang="es" href="{canonical_url}">\n'
+            )
+    return ""
+
+
+def variant_switcher_html(out_rel: str) -> str:
+    """A one-line cross-link at the top of a page's content pointing to its
+    plain-language/Spanish siblings, or (on a variant page itself) back to
+    the standard version and the other sibling -- see PAGE_VARIANTS. Empty
+    for every page that isn't one of the two with variants."""
+    if out_rel in PAGE_VARIANTS:
+        variants = PAGE_VARIANTS[out_rel]
+        parts = []
+        if "plain" in variants:
+            parts.append(f'<a href="{out_url(variants["plain"])}">Plain-language version</a>')
+        if "es" in variants:
+            parts.append(f'<a href="{out_url(variants["es"])}" hreflang="es">Español</a>')
+        return '<p class="page-variants">Also available: ' + " &middot; ".join(parts) + "</p>\n"
+    if out_rel in VARIANT_OF:
+        canonical_rel, kind = VARIANT_OF[out_rel]
+        siblings = PAGE_VARIANTS[canonical_rel]
+        canonical_href = out_url(canonical_rel)
+        if kind == "plain":
+            parts = [f'<a href="{canonical_href}">Read the standard version</a>']
+            if "es" in siblings:
+                parts.append(f'<a href="{out_url(siblings["es"])}" hreflang="es">Español</a>')
+            return '<p class="page-variants">This is a plain-language version. ' + " &middot; ".join(parts) + "</p>\n"
+        if kind == "es":
+            parts = [f'<a href="{canonical_href}">Leer la versión completa (en inglés)</a>']
+            if "plain" in siblings:
+                parts.append(f'<a href="{out_url(siblings["plain"])}">English, plain language</a>')
+            return '<p class="page-variants">Esta es la versión en español. ' + " &middot; ".join(parts) + "</p>\n"
+    return ""
+
+
 def render_page(title: str, body_html: str, out_path: Path, out_rel: str, src_rel: str) -> str:
     primary_links = "\n".join(
         f'        <a href="{href}">{label}</a>' for href, label in NAV_PRIMARY
@@ -529,11 +608,14 @@ def render_page(title: str, body_html: str, out_path: Path, out_rel: str, src_re
     secondary_links = "\n".join(
         f'        <a href="{href}">{label}</a>' for href, label in NAV_SECONDARY
     )
-    url_path = "/" if out_rel == "index.html" else "/" + out_rel
+    url_path = out_url(out_rel)
     canonical_url = DOMAIN + url_path
     full_title = f"{title} — {SITE_NAME}"
     description = html_attr_escape(page_description(body_html))
     full_title_attr = html_attr_escape(full_title)
+    html_lang = PAGE_LANG.get(out_rel, "en")
+    hreflang_tags = variant_hreflang_tags(out_rel, canonical_url)
+    variant_note = variant_switcher_html(out_rel)
 
     published, updated = git_dates(src_rel)
     date_line = ""
@@ -555,14 +637,14 @@ def render_page(title: str, body_html: str, out_path: Path, out_rel: str, src_re
         else ""
     )
     return f"""<!DOCTYPE html>
-<html lang="en">
+<html lang="{html_lang}">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{title} — {SITE_NAME}</title>
 <meta name="description" content="{description}">
 <link rel="canonical" href="{canonical_url}">
-<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+{hreflang_tags}<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{SITE_NAME}">
 <meta property="og:title" content="{full_title_attr}">
@@ -597,7 +679,7 @@ def render_page(title: str, body_html: str, out_path: Path, out_rel: str, src_re
   </div>
 </header>
 <main class="wrap content" id="main-content">
-{body_html}
+{variant_note}{body_html}
 {date_note}</main>
 <footer class="site-footer">
   <div class="wrap">
@@ -936,7 +1018,10 @@ def audit_sources() -> None:
         in_sources = False
         for n, line in enumerate(lines, 1):
             if line.startswith("## "):
-                in_sources = line.startswith("## Sources")
+                # "## Fuentes" is the Spanish-page equivalent heading (see
+                # PAGE_VARIANTS) -- without this, a translated page's
+                # citations would silently never be scanned.
+                in_sources = line.startswith("## Sources") or line.startswith("## Fuentes")
                 continue
             if not in_sources or not SOURCE_BULLET_RE.match(line):
                 continue

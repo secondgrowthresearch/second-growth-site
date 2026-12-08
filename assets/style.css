@@ -515,6 +515,18 @@ li { margin-bottom: 0.4em; }
   color: var(--chart-muted);
 }
 
+/* Plain-language/Spanish cross-link line -- see PAGE_VARIANTS in build.py.
+   Sits above the content it labels, same register as .page-dates below
+   it, so neither competes with the page's own first heading. */
+.page-variants {
+  margin-bottom: 1.8em;
+  padding-bottom: 0.8em;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.85em;
+  color: var(--chart-muted);
+}
+.page-variants a { color: inherit; }
+
 /* ------------------------------------------------------------------ */
 /* Historical photographs                                             */
 /* ------------------------------------------------------------------ */
