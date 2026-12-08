@@ -1692,6 +1692,42 @@ These are closures — individual plants going dark, and in most cases their cap
 
 Tulare carries real, continuing exposure to the same sector beyond these {{closures-tulare:words}} case studies — it appears inside the broader ~60-closure wave that hit the region in 2024. Its current Sector Dependence Index (0.116, 2025) is published on [the Index](the-index.md) regardless of how many case studies exist; we're not waiting on the narrative to publish the number.
 
+## Community studies, by county
+
+The closures above are one half of this project's record. The other half documents what the same kind of community lives with *regardless* of whether a plant ever closes nearby: unsafe or unreliable drinking water, in the same four counties, often in the same towns that supply the region's farm labor. See [Water Insecurity](water-insecurity.md) for the pattern across all of them at once; each town below gets its own page — the full citation trail and an honest accounting of what's resolved and what isn't.
+
+### Fresno County
+
+- [A town of farmworkers, paying for water they won't drink — Cantua Creek](case-studies/fresno-cantua-creek.md) — fewer than 500 people, most of them farmworkers, paying monthly for water they don't trust to drink
+- [A state-funded well to outrun arsenic — Caruthers](case-studies/fresno-caruthers.md) — a multi-year, state-funded arsenic-treatment project
+- [Thirteen years of arsenic, a treatment plant that never ran — Lanare](case-studies/fresno-lanare.md) — roughly 300 people, 13+ years of contaminated water, 9 of them spent paying off a treatment plant that sat unused
+- [A mobile-home park, a lawsuit, and a $200,000 settlement — Shady Lakes](case-studies/fresno-shady-lakes-mhp.md) — Indigenous Mexican farmworker families who sued over water and housing conditions and actually won
+
+### Kings County
+
+- [Two of three wells poisoned with arsenic — Armona](case-studies/kings-armona.md) — ~4,100 people, one well away from losing water supply entirely for years before a fix arrived
+- [A farm town importing water through a crumbling pipe — Avenal](case-studies/kings-avenal.md) — surface water imported through aging transmission lines that have failed twice
+- [The "Dairy Capital of the World" sues its neighbor — Corcoran](case-studies/kings-corcoran.md) — a city council suing a hundred-year-old neighboring dairy over nitrate contamination, a claim that grew from $8–9 million to $65 million
+- [A birth-defect spike and a toxic-waste dump — Kettleman City](case-studies/kings-kettleman-city.md) — a 14-month stretch starting 2007 where the birth-defect rate spiked to roughly eight times baseline, next to the largest hazardous-waste landfill in the western U.S.
+- [Black water from the tap — Stratford](case-studies/kings-stratford.md) — a recurring, not one-time, water crisis: discolored tap water, both town wells eventually failing
+
+### Stanislaus County
+
+- [In the worst 4% of the state for water-quality hazard — Cowan Tract](case-studies/stanislaus-cowan-tract.md) — no public water system at all; residents rely entirely on private wells
+- [Four wells, four arsenic violations, one consolidation — Keyes](case-studies/stanislaus-keyes.md) — every well exceeded the arsenic limit before consolidation; a new contaminant, 1,2,3-TCP, followed
+- [A $1-million-a-year bottled-water program, paid for by the polluters — Salida](case-studies/stanislaus-salida.md) — a state-ordered farm/dairy/city coalition funding bottled water for an estimated 50,000 households
+- [Seventy years without drinkable water, at a public school — Westley](case-studies/stanislaus-westley-grayson.md) — Grayson Elementary, built 1952, still without suitable drinking water as of late 2024
+
+### Tulare County
+
+- [Founded by Black settlers in 1908, still fighting arsenic in 2025 — Allensworth](case-studies/tulare-allensworth.md) — California's first town built, financed, and governed entirely by Black settlers; the water fight still isn't finished
+- [A $5.7 million settlement, and the money still unspent — Earlimart](case-studies/tulare-earlimart.md) — 8,000+ residents, roughly 40% below the poverty line, settlement collected three years ago and still unspent on a new well
+- [A thousand dry wells in four years — East Porterville](case-studies/tulare-east-porterville.md) — the public face of California's drought-era water crisis, a community roughly three-quarters Latino
+- [A state-named "Nitrate Relief Project" — Plainview](case-studies/tulare-plainview.md) — documented almost entirely through the state's own environmental-review paperwork
+- [Twenty gallons a month, while new wells get built — Richgrove](case-studies/tulare-richgrove.md) — arsenic, nitrates, and DBCP at once; a farmworker housing complex rationed while new wells are built
+- [Nitrate removal records dating to 1986 — Strathmore](case-studies/tulare-strathmore.md) — the longest-documented contamination case in this entire project
+- [Bottled water since 2014, now the wells are drying up too — Tooleville](case-studies/tulare-tooleville.md) — roughly 75 homes, hexavalent chromium contamination, and now the wells themselves running dry
+
 ## What we're documenting
 
 - **The closures themselves** — company, location, job counts, and timing, sourced to original reporting and public filings wherever we can get a primary source rather than a secondhand account.
@@ -1701,4 +1737,4 @@ Tulare carries real, continuing exposure to the same sector beyond these {{closu
 
 ## An honest limitation
 
-This research documents industry exit and its effect on displaced labor. It does not, by itself, resolve separate infrastructure problems — like drinking-water contamination in some unincorporated Central Valley communities — that sit on the same groundwater basins but require their own distinct remedies. We try to be precise about what our research does and doesn't address, rather than overstating its reach.
+This research documents consolidation and its effects — on wages, on the water system, and on the communities carrying the cost of both at once. The closures and the water crises in this record are not always caused by each other: we document both patterns landing on the same towns and the same farm-labor economy, not that any one specific closure caused any one specific contamination event. Where the record itself shows a direct link, we say so and cite it; where it doesn't, we don't assert one. We try to be precise about what our research does and doesn't establish, rather than overstating its reach.
