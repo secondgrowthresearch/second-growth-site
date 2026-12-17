@@ -32,7 +32,7 @@ We checked directly, with a real statistical method (synthetic control), rather 
 
 ## Part of a larger pattern
 
-This was the first of what this archive now documents as three separate commodity-processing closures landing on the same pair of Kings County towns, Hanford and Lemoore — this one, [Del Monte's Hanford tomato plant closure](kings-2024-del-monte-hanford.md) in 2024, and [Leprino Foods' Lemoore East dairy plant closure](kings-2025-leprino-lemoore.md) in 2025–26. A local news report on the Leprino closure noted in passing that Lemoore "has already lost a tomato plant and a grain mill" — the tomato plant is this closure; the grain mill remains an unconfirmed lead.
+This was the first of what this archive now documents as three separate commodity-processing closures landing on the same pair of Kings County towns, Hanford and Lemoore — this one, [Del Monte's Hanford tomato plant closure](kings-2024-del-monte-hanford.md) in 2025, and [Leprino Foods' Lemoore East dairy plant closure](kings-2025-leprino-lemoore.md) in 2025–26. A local news report on the Leprino closure noted in passing that Lemoore "has already lost a tomato plant and a grain mill" — the tomato plant is this closure; the grain mill remains an unconfirmed lead.
 
 ## Sources
 

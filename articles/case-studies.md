@@ -164,7 +164,7 @@ This research actually runs on two different geographies — county lines for th
       county: "06031", subbasin: "5-022.08",
       events: [
         {label: "2023 — Lacey Milling Co. closes, Hanford, Kings County; founded 1887, the longest-running facility in this record", sourcing: "Hanford Sentinel, confirmed directly, plus the paper's own 1887-2023 historical archive.", page: "case-studies/kings-2023-lacey-milling-hanford.html"},
-        {label: "2026 — Del Monte closes Hanford tomato plant, Kings County; 378–500+ jobs", sourcing: "WARN filing plus local/trade-press reporting.", page: "case-studies/kings-2024-del-monte-hanford.html"}
+        {label: "2025 — Del Monte closes Hanford tomato plant, Kings County; 378–500+ jobs", sourcing: "WARN filing plus local/trade-press reporting.", page: "case-studies/kings-2024-del-monte-hanford.html"}
       ],
       photos: []
     },
@@ -1120,6 +1120,14 @@ These aren't isolated business decisions happening in a vacuum. They track a str
     <text class="mark-label" x="555.2" y="270" text-anchor="middle" fill="var(--chart-cat-1)" font-size="12">2025</text>
     </g>
 
+    <!-- 2025 Del Monte Hanford, effective 28 Mar 2025 (above, rust, close tier, start-anchored: the Turlock line sits just left) -->
+    <g class="tl-event" data-category="closure">
+    <line x1="571.2" y1="330" x2="571.2" y2="315" class="axis-line"></line>
+    <circle class="chart-hit" tabindex="0" role="button" data-label="2025 — Del Monte closes Hanford tomato plant, Kings County; 378–500+ jobs" data-value="Closure" data-key-color="var(--chart-cat-1)" data-sourcing="WARN filing plus local/trade-press reporting." cx="571.2" cy="330" r="6" fill="var(--chart-cat-1)" stroke="#fff" stroke-width="2"></circle>
+    <text class="mark-label" x="571.2" y="305" text-anchor="start" fill="var(--chart-cat-1)" font-size="12">2025</text>
+    <text x="571.2" y="288" text-anchor="start" font-size="10">Hanford</text>
+    </g>
+
     <!-- 2025 Del Monte Chapter 11 (below, denim, close tier) -->
     <g class="tl-event" data-category="bankruptcy">
     <line x1="596.4" y1="330" x2="596.4" y2="345" class="axis-line"></line>
@@ -1134,14 +1142,6 @@ These aren't isolated business decisions happening in a vacuum. They track a str
     <circle class="chart-hit" tabindex="0" role="button" data-label="2025–26 — Leprino Foods closes Lemoore East mozzarella plant, Kings County; 368 jobs (268 effective Jan. 2026, 100 effective Dec. 2026)" data-value="Closure" data-key-color="var(--chart-cat-1)" data-sourcing="WARN filings (confirmed directly against the official state WARN report) plus local news (KMPH, Fresno Bee)." cx="647.1" cy="330" r="6" fill="var(--chart-cat-1)" stroke="#fff" stroke-width="2"></circle>
     <text x="647.1" y="288" text-anchor="middle" font-size="10">Lemoore (dairy)</text>
     <text class="mark-label" x="647.1" y="305" text-anchor="middle" fill="var(--chart-cat-1)" font-size="12">2025–26</text>
-    </g>
-
-    <!-- 2026 Del Monte Hanford (below, rust, close tier) -->
-    <g class="tl-event" data-category="closure">
-    <line x1="660.6" y1="330" x2="660.6" y2="345" class="axis-line"></line>
-    <circle class="chart-hit" tabindex="0" role="button" data-label="2026 — Del Monte closes Hanford tomato plant, Kings County; 378–500+ jobs" data-value="Closure" data-key-color="var(--chart-cat-1)" data-sourcing="WARN filing plus local/trade-press reporting." cx="660.6" cy="330" r="6" fill="var(--chart-cat-1)" stroke="#fff" stroke-width="2"></circle>
-    <text class="mark-label" x="660.6" y="360" text-anchor="middle" fill="var(--chart-cat-1)" font-size="12">2026</text>
-    <text x="660.6" y="376" text-anchor="middle" font-size="10">Hanford</text>
     </g>
 
     <!-- 2026 Del Monte Modesto/Hughson (above, rust, far tier, end-anchor) -->
@@ -1188,9 +1188,9 @@ These aren't isolated business decisions happening in a vacuum. They track a str
         <tr><td>2024</td><td>Olam/OFI closes Firebaugh plant; 275 jobs</td><td>WARN filing plus local/trade-press reporting</td></tr>
         <tr><td>2024</td><td>Reyes Coca-Cola Bottling closes Modesto facility, Stanislaus County; 101 jobs</td><td>WARN filing, confirmed directly against the official state WARN report</td></tr>
         <tr><td>2025</td><td>Foster Farms ends fresh-turkey operations, Turlock, Stanislaus County; 478–519 jobs</td><td>WARN filing, confirmed directly against the official state WARN report, plus trade-press reporting</td></tr>
+        <tr><td>2025</td><td>Del Monte closes Hanford tomato plant, Kings County; 378–500+ jobs</td><td>WARN filing (effective March 28, 2025) plus local/trade-press reporting</td></tr>
         <tr><td>2025</td><td>Del Monte Foods files Chapter 11</td><td>Company bankruptcy filing, July 2025</td></tr>
         <tr><td>2025–26</td><td>Leprino Foods closes Lemoore East mozzarella plant, Kings County; 368 jobs</td><td>WARN filings, confirmed directly against the official state WARN report, plus local news (KMPH, Fresno Bee)</td></tr>
-        <tr><td>2026</td><td>Del Monte closes Hanford tomato plant, Kings County; 378–500+ jobs</td><td>WARN filing plus local/trade-press reporting</td></tr>
         <tr><td>2026</td><td>Del Monte closes Modesto/Hughson canneries, Stanislaus County; 765 jobs</td><td>Multiple independent news outlets, federal aid records</td></tr>
       </tbody>
     </table>
@@ -1652,7 +1652,7 @@ These are closures — individual plants going dark, and in most cases their cap
 - **1993** — [Safeway closes its Hanford milk plant](case-studies/kings-1993-safeway-hanford.md) — 36 jobs
 - **2020** — [Olam's Lemoore tomato plant closes](case-studies/kings-2020-olam-lemoore.md) — 567 jobs
 - **2023** — [Lacey Milling Co. closes, Hanford](case-studies/kings-2023-lacey-milling-hanford.md) — founded 1887, the longest-running facility in this record
-- **2024** — [Del Monte closes its Hanford tomato plant](case-studies/kings-2024-del-monte-hanford.md) — 378–500+ jobs
+- **2025** — [Del Monte closes its Hanford tomato plant](case-studies/kings-2024-del-monte-hanford.md) — 378–500+ jobs
 - **2025–26** — [Leprino Foods closes its Lemoore East plant](case-studies/kings-2025-leprino-lemoore.md) — 368 jobs
 
 ### Fresno County
