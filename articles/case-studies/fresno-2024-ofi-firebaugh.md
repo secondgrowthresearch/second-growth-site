@@ -15,7 +15,7 @@ Olam Food Ingredients (OFI) permanently closed its Firebaugh facility in western
 
 ## What happened
 
-The Firebaugh Facility of Olam Americas, at 4761 West Nees Avenue, produced dried onions and dried parsley sold as ingredients to food manufacturers worldwide. The WARN notice was filed June 28, 2024; the permanent closure took effect August 30, 2024, in phased layoffs running through the end of the year. The company cited "macroeconomic reasons" and a strategic exit from the U.S. parsley market.
+The Firebaugh Facility of Olam Americas, at 47641 West Nees Avenue (the state WARN report prints it as 4761, a number that does not exist on Nees Avenue in the county parcel record), produced dried onions and dried parsley sold as ingredients to food manufacturers worldwide. The WARN notice was filed June 28, 2024; the permanent closure took effect August 30, 2024, in phased layoffs running through the end of the year. The company cited "macroeconomic reasons" and a strategic exit from the U.S. parsley market.
 
 This followed OFI's earlier exit from California tomato processing — the same company leaving the same broader sector in the same county (Kings County's [Olam Lemoore closure](kings-2020-olam-lemoore.md)) five years earlier, before OFI/Olam Food Ingredients became the operating name on this closure.
 

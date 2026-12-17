@@ -1,6 +1,6 @@
-# Del Monte closes its Hanford tomato plant — Kings County, 2026
+# Del Monte closes its Hanford tomato plant — Kings County, 2025
 
-In March 2026, Del Monte closed its Hanford tomato-processing plant — the only tomato-processing facility in the company's entire ten-plant U.S./Mexico roster — eliminating 378 to 500-plus jobs.
+In March 2025, Del Monte closed its Hanford tomato-processing plant — the only tomato-processing facility in the company's entire ten-plant U.S./Mexico roster — eliminating 378 to 500-plus jobs.
 
 <div class="stat-pair">
   <div class="stat-card">
@@ -17,7 +17,7 @@ In March 2026, Del Monte closed its Hanford tomato-processing plant — the only
 
 Food manufacturing wasn't a marginal part of Kings County's economy when this plant closed. By our [Sector Dependence Index](../the-index.md), the sector's share of the county's entire export-driven economic base **more than doubled between 1990 and 2025** against the U.S. benchmark — meaning the closure landed on a *growing*, increasingly central pillar of the county's economy, not a shrinking, marginal one. That's a measurable claim, not an impression — see [the Index](../the-index.md) for the full numbers and [Methodology](../methodology.md) for how we calculated them.
 
-Del Monte Foods filed for Chapter 11 bankruptcy in July 2025, months before this closure — see the timeline on the main [Case Studies](../case-studies.md) page for how that filing relates to both this closure and the company's larger Modesto/Hughson closure the following month.
+The state WARN report dates this closure precisely: notice filed January 21, 2025, effective March 28, 2025, 378 employees at 10652 Jackson Avenue. Del Monte Foods filed for Chapter 11 bankruptcy in July 2025, four months after this plant closed. See the timeline on the main [Case Studies](../case-studies.md) page for how that filing relates to both this closure and the company's larger Modesto/Hughson closure the following year.
 
 <figure class="figure" id="photo-corcoran-housing-kings">
   <img src="/assets/photos/03-corcoran-cotton-housing-1936.jpg" alt="Company housing for cotton workers near Corcoran, Kings County, California, 1936.">
