@@ -204,6 +204,154 @@ This isn't a coincidence we're asserting — it's a pattern we went and checked,
 })();
 </script>
 
+## The state's own record: every water system in the same four counties
+
+The towns above are the ones we researched by hand. The State Water Board also rates the state's community water systems, and many school systems, every year under its SAFER program. It labels each system Failing, At-Risk, Potentially At-Risk or Not At-Risk. The map below shows every system in the Board's assessment for Fresno, Kings, Tulare and Stanislaus counties, so the twenty towns can be seen against the full record.
+
+A failing rating rests on a current violation, and the Board's file names it. For 63 of the 69 failing systems here it is a contaminant over a primary, health-based drinking water standard. The other six are listed for running short of water, a secondary (taste and appearance) standard, or a treatment requirement.
+
+<div class="stat-pair">
+  <div class="stat-card">
+    <p class="stat-number" data-target="69" data-decimals="0">0</p>
+    <p class="stat-label">Water systems in these four counties the State Water Board lists as failing: 54 serving communities and 15 serving schools or workplaces. Another 100 are rated at risk.</p>
+  </div>
+  <div class="stat-card">
+    <p class="stat-number" data-target="161.1" data-decimals="1" data-suffix="K">0</p>
+    <p class="stat-label">People served by those failing systems (161,119 by the Board's own population figures). This counts people a failing system serves, not people shown to be harmed.</p>
+  </div>
+</div>
+
+<div class="chart" id="ws-map-chart">
+  <p class="chart-title">Every rated water system in Fresno, Kings, Tulare and Stanislaus counties</p>
+  <p class="chart-subtitle">Color shows the State Water Board's rating. Larger circles serve more people. Click a circle for the system's record. Drag to move the map, and use the + and &minus; buttons to zoom.</p>
+  <div class="ws-filter" style="margin:0.5rem 0;">
+    <label><input type="checkbox" id="ws-only-failing"> Show only failing and at-risk systems</label>
+  </div>
+  <div id="ws-map-svg-container" style="position:relative;">
+    <div class="map-zoom-controls">
+      <button type="button" class="map-zoom-btn" data-zoom="in" aria-label="Zoom in">+</button>
+      <button type="button" class="map-zoom-btn" data-zoom="out" aria-label="Zoom out">&minus;</button>
+      <button type="button" class="map-zoom-btn map-zoom-reset" data-zoom="reset" aria-label="Reset zoom">Reset</button>
+    </div>
+  </div>
+  <div class="chart-legend" id="ws-map-legend"></div>
+  <div class="tl-detail" id="ws-map-detail">
+    <p class="tl-detail-empty">Click a circle for that system's rating, the contaminants behind it, and the people it serves.</p>
+  </div>
+  <p class="chart-source">Source: State Water Board, SAFER Dashboard drinking water risk assessment, public flat file on data.ca.gov, dated 24 December 2026. The map draws 330 systems: 261 serving communities and 69 serving schools or workplaces. Each circle sits at the location the Board records for the system, not across the area it serves. The file covers 265 of the 268 active community water systems in these counties. The largest city systems (Visalia, Modesto, Clovis) are listed as not assessed, and the City of Fresno's system does not appear. School systems are included only where the Board assessed them. Three systems whose recorded location falls outside their listed county are not drawn. County boundaries: U.S. Census Bureau via us-atlas. Terrain: Natural Earth.</p>
+</div>
+<script>
+(function () {
+  var STATUS = [
+    {key: "Failing", color: "var(--chart-status-critical)"},
+    {key: "At-Risk", color: "var(--chart-status-serious)"},
+    {key: "Potentially At-Risk", color: "var(--chart-status-warning)"},
+    {key: "Not At-Risk", color: "var(--chart-status-good)"},
+    {key: "Not Assessed", color: "var(--chart-muted)"}
+  ];
+  var COLOR = {}; STATUS.forEach(function (s) { COLOR[s.key] = s.color; });
+  var FOCUS = {"06031": 1, "06019": 1, "06107": 1, "06099": 1};
+  var TERRAIN = {url: "/assets/data/ca-terrain.png", lon0: -125.21666666667213, lon1: -113.48333333333997, lat0: 32.183333333339114, lat1: 42.51666666667141};
+  var container = document.getElementById("ws-map-svg-container");
+  var width = container.clientWidth || 700, height = Math.round(width * 0.9);
+
+  function titleCase(s) {
+    return s.toLowerCase().replace(/\b([a-z])/g, function (m) { return m.toUpperCase(); });
+  }
+  function select(d) {
+    var detail = document.getElementById("ws-map-detail");
+    detail.innerHTML = "";
+    detail.style.borderLeftColor = COLOR[d.status];
+    var p1 = document.createElement("p");
+    p1.className = "tl-detail-event";
+    p1.textContent = titleCase(d.name) + " (" + d.county + " County)";
+    detail.appendChild(p1);
+    var lines = [];
+    lines.push("Rating: " + d.status + (d.failing_since ? ", failing since " + d.failing_since : "") + ".");
+    lines.push("Serves about " + d.pop.toLocaleString() + " people through " + d.conn.toLocaleString() + " connections (" + d.type + ").");
+    if (d.analytes.length) lines.push("Contaminants over a primary drinking water standard: " + d.analytes.join(", ") + ".");
+    if (d.other.length) lines.push("Other violations listed: " + d.other.join(", ") + ".");
+    if (d.bottled) lines.push("The Board lists this system as relying on bottled or hauled water.");
+    lines.push("The circle marks the system's recorded location, not the whole area it serves.");
+    var p2 = document.createElement("p");
+    p2.className = "tl-detail-sourcing";
+    p2.textContent = lines.join(" ");
+    detail.appendChild(p2);
+  }
+
+  Promise.all([
+    fetch("/assets/data/california-counties.geojson").then(function (r) { return r.json(); }),
+    fetch("/assets/data/water-systems-4county.json").then(function (r) { return r.json(); })
+  ]).then(function (res) {
+    var counties = res[0], systems = res[1].systems;
+    var focus = {type: "FeatureCollection", features: counties.features.filter(function (f) { return FOCUS[f.id]; })};
+    var svg = d3.select(container).append("svg")
+      .attr("viewBox", "0 0 " + width + " " + height)
+      .attr("role", "img")
+      .attr("aria-label", "A zoomable map of " + systems.length + " water systems in Kings, Fresno, Tulare and Stanislaus counties, colored by the State Water Board's rating.");
+    var projection = d3.geoMercator().fitExtent([[20, 20], [width - 20, height - 20]], focus);
+    var path = d3.geoPath(projection);
+    var zoomG = svg.append("g").attr("class", "zoom-g");
+    var tl = projection([TERRAIN.lon0, TERRAIN.lat1]), br = projection([TERRAIN.lon1, TERRAIN.lat0]);
+    zoomG.append("image").attr("class", "map-terrain").attr("href", TERRAIN.url)
+      .attr("x", tl[0]).attr("y", tl[1]).attr("width", br[0] - tl[0]).attr("height", br[1] - tl[1]).attr("preserveAspectRatio", "none");
+    zoomG.selectAll("path.county").data(counties.features).enter().append("path")
+      .attr("class", "county").attr("d", path).attr("vector-effect", "non-scaling-stroke")
+      .attr("fill", "var(--chart-surface)")
+      .attr("fill-opacity", function (d) { return FOCUS[d.id] ? 0 : 0.55; })
+      .attr("stroke", function (d) { return FOCUS[d.id] ? "var(--ink)" : "var(--chart-baseline)"; })
+      .attr("stroke-width", function (d) { return FOCUS[d.id] ? 2 : 0.75; });
+    var r = d3.scaleSqrt().domain([0, d3.max(systems, function (d) { return d.pop; })]).range([2.5, 11]);
+    var g = zoomG.selectAll("g.ws").data(systems).enter().append("g").attr("class", "ws")
+      .attr("transform", function (d) { var p = projection([d.lon, d.lat]); return "translate(" + p[0] + "," + p[1] + ")"; })
+      .style("cursor", "pointer")
+      .on("click", function (event, d) { select(d); });
+    g.append("circle").attr("class", "chart-hit")
+      .attr("r", function (d) { return r(d.pop); })
+      .attr("fill", function (d) { return COLOR[d.status]; })
+      .attr("fill-opacity", 0.85)
+      .attr("stroke", "var(--ink)").attr("stroke-width", 0.75)
+      .attr("tabindex", 0).attr("role", "button")
+      .attr("data-label", function (d) { return titleCase(d.name); })
+      .attr("data-value", function (d) { return d.status; })
+      .attr("data-key-color", function (d) { return COLOR[d.status]; })
+      .on("keydown", function (event, d) { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); select(d); } })
+      .append("title").text(function (d) { return titleCase(d.name) + ": " + d.status; });
+
+    var legend = document.getElementById("ws-map-legend");
+    STATUS.forEach(function (s) {
+      var n = systems.filter(function (d) { return d.status === s.key; }).length;
+      legend.innerHTML += '<span class="chart-legend-item"><span class="chart-legend-swatch" style="background:' + s.color + '"></span>' + s.key + " (" + n + ")</span>";
+    });
+    document.getElementById("ws-only-failing").addEventListener("change", function (e) {
+      var only = e.target.checked;
+      g.style("display", function (d) { return !only || d.status === "Failing" || d.status === "At-Risk" ? null : "none"; });
+    });
+
+    var zoomBehavior = d3.zoom().scaleExtent([1, 8]).translateExtent([[0, 0], [width, height]])
+      .filter(function (event) { return event.type !== "wheel"; })
+      .on("zoom", function (event) {
+        zoomG.attr("transform", event.transform);
+        zoomG.selectAll("g.ws").attr("transform", function (d) {
+          var p = projection([d.lon, d.lat]);
+          return "translate(" + p[0] + "," + p[1] + ") scale(" + (1 / event.transform.k) + ")";
+        });
+      });
+    svg.call(zoomBehavior);
+    container.querySelectorAll(".map-zoom-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var a = btn.getAttribute("data-zoom");
+        if (a === "in") svg.transition().duration(200).call(zoomBehavior.scaleBy, 1.5);
+        else if (a === "out") svg.transition().duration(200).call(zoomBehavior.scaleBy, 1 / 1.5);
+        else svg.transition().duration(200).call(zoomBehavior.transform, d3.zoomIdentity);
+      });
+    });
+  });
+})();
+</script>
+
+**What the record adds.** Most failing systems in these counties are failing on nitrate (24) or 1,2,3-trichloropropane (22), a legacy fumigant contaminant. Disinfection byproducts (TTHM 12, haloacetic acids 11), arsenic (9) and uranium (8) follow. A system can fail on more than one. Twenty-five of the 69 failing systems are listed as relying on bottled or hauled water.
+
 ## What we found, county by county
 
 ### Kings County
@@ -248,6 +396,6 @@ This is a documentation project, not a remediation one. Our own contribution is 
 
 ## The honest limitation
 
-Several communities we researched for this pass — including Coalinga, Raisin City, Tranquillity, Biola, Riverdale, and Armona's neighbor towns of Home Garden and Kingston — turned up no town-specific water-crisis story despite repeated searches, even though some appear on official disadvantaged-community lists. We're not treating an official designation as proof of an undocumented crisis, and we're not filling those gaps with inference. They remain open questions, not findings.
+Several communities we researched for this pass — including Coalinga, Raisin City, Tranquillity, Biola, Riverdale, and Armona's neighbor towns of Home Garden and Kingston — turned up no town-specific water-crisis story despite repeated searches, even though some appear on official disadvantaged-community lists. We're not treating an official designation as proof of an undocumented crisis, and we're not filling those gaps with inference. They remain open questions, not findings. The state's own rating, mapped above, is a different kind of record: it lists Tranquillity's irrigation district system as failing on arsenic and Riverdale's public utility district as failing on fluoride. That is a regulatory status, not the documented town story we went looking for.
 
 Full citation detail and source archive: [Data](data.md). See [Case Studies](case-studies.md) for the plant-closure side of this project's record, and [the Index](the-index.md) for the economic-dependence measure behind our overall thesis. For the regulatory side of the same groundwater, see [Probation in the Tule Subbasin](sgma-probation-tule.md) — what the state's fee regime requires of an individual well owner, in several of the same communities on this page — and [Unclassified Wells](unclassified-wells.md), our own count of how many wells in that subbasin have no recorded use at all.
